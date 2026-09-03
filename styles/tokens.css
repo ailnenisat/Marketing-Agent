@@ -1,0 +1,109 @@
+/* Provenance — design tokens, ported verbatim from the mock (provenancestandalone.html) */
+
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #e9edf1;
+  --surface-3: #dfe5eb;
+  --ink: #141b23;
+  --ink-2: #4a5663;
+  --ink-3: #7c8792;
+  --line: #d7dde4;
+  --line-2: #c4ccd5;
+
+  /* pe = "problem evidence" track, nov = "novelty" track — see lib/data/config.ts */
+  --pe: #0e7c79;
+  --pe-ink: #0b605e;
+  --pe-soft: #d8efec;
+  --pe-line: #8fc9c4;
+  --nov: #d2552a;
+  --nov-ink: #a8401c;
+  --nov-soft: #fbe5db;
+  --nov-line: #edb09a;
+
+  --good: #2b8a4e;
+  --good-soft: #ddf1e3;
+  --warn: #b0731a;
+  --warn-soft: #fbeed3;
+  --bad: #b9413b;
+  --bad-soft: #f8dedc;
+  --up: #2b8a4e;
+  --down: #b9413b;
+
+  --focus: #2f6fe0;
+  --shadow: 0 1px 2px rgba(20, 27, 35, 0.06), 0 8px 24px -12px rgba(20, 27, 35, 0.18);
+  --spark-fill: rgba(14, 124, 121, 0.14);
+
+  --topbar: 56px;
+  --nav: 240px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1216;
+    --surface: #161c22;
+    --surface-2: #1d252d;
+    --surface-3: #26303a;
+    --ink: #e9edf1;
+    --ink-2: #aeb8c2;
+    --ink-3: #7c8792;
+    --line: #28323c;
+    --line-2: #354250;
+
+    --pe: #3db8b2;
+    --pe-ink: #7bd8d2;
+    --pe-soft: #10312f;
+    --pe-line: #1f5c58;
+    --nov: #f07a4e;
+    --nov-ink: #f7a582;
+    --nov-soft: #3a2018;
+    --nov-line: #6e3a26;
+
+    --good: #4fbf7a;
+    --good-soft: #153524;
+    --warn: #d9a03a;
+    --warn-soft: #3a2d12;
+    --bad: #e06058;
+    --bad-soft: #3d1d1c;
+    --up: #4fbf7a;
+    --down: #e06058;
+
+    --focus: #7aa6f5;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --spark-fill: rgba(61, 184, 178, 0.16);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1216;
+  --surface: #161c22;
+  --surface-2: #1d252d;
+  --surface-3: #26303a;
+  --ink: #e9edf1;
+  --ink-2: #aeb8c2;
+  --ink-3: #7c8792;
+  --line: #28323c;
+  --line-2: #354250;
+
+  --pe: #3db8b2;
+  --pe-ink: #7bd8d2;
+  --pe-soft: #10312f;
+  --pe-line: #1f5c58;
+  --nov: #f07a4e;
+  --nov-ink: #f7a582;
+  --nov-soft: #3a2018;
+  --nov-line: #6e3a26;
+
+  --good: #4fbf7a;
+  --good-soft: #153524;
+  --warn: #d9a03a;
+  --warn-soft: #3a2d12;
+  --bad: #e06058;
+  --bad-soft: #3d1d1c;
+  --up: #4fbf7a;
+  --down: #e06058;
+
+  --focus: #7aa6f5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --spark-fill: rgba(61, 184, 178, 0.16);
+}

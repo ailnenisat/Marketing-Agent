@@ -1,0 +1,183 @@
+@import "./tokens.css";
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.disp { font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lbl {
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.muted { color: var(--ink-3); }
+
+/* ---------- app shell ---------- */
+.app { display: grid; grid-template-columns: var(--nav) minmax(0, 1fr); min-height: 100vh; }
+
+.sidenav {
+  position: sticky; top: 0; height: 100vh;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  display: flex; flex-direction: column;
+  padding: 14px 12px 16px; gap: 16px;
+  overflow-y: auto;
+}
+.sidenav .brand {
+  display: flex; flex-direction: column;
+  padding: 4px 10px 10px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.sidenav .brand .name { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+.sidenav .brand .tag { color: var(--ink-3); font-size: 12px; }
+
+.navgroup { display: flex; flex-direction: column; gap: 2px; }
+.navgroup .lbl { padding: 0 10px 6px; }
+.nav {
+  display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center;
+  padding: 7px 10px; border-radius: 8px;
+  color: var(--ink-2); text-decoration: none;
+  transition: background 0.12s;
+}
+.nav:hover { background: var(--surface-2); color: var(--ink); }
+.nav[aria-current="page"] { background: var(--surface-2); color: var(--ink); }
+.nav .mg {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 1px solid var(--line-2);
+  display: grid; place-items: center;
+  font-family: "Geist Mono", monospace; font-size: 10px; letter-spacing: 0.04em; font-weight: 600;
+  color: var(--ink-2); background: var(--surface);
+}
+.nav[aria-current="page"] .mg { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.nav .nm { font-weight: 500; font-size: 13.5px; line-height: 1.2; }
+.nav .ds { font-size: 11.5px; color: var(--ink-3); line-height: 1.25; margin-top: 1px; }
+.nav.planned { opacity: 0.6; }
+.nav.planned .mg { border-style: dashed; }
+
+.navfoot {
+  margin-top: auto; padding: 12px 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-3);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.navfoot .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--good); display: inline-block; margin-right: 6px;
+  box-shadow: 0 0 0 3px var(--good-soft);
+}
+
+.page { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  min-height: var(--topbar);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar .ttl { display: flex; flex-direction: column; justify-content: center; }
+.topbar h1 { font-family: "Bricolage Grotesque", sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.topbar .sub { color: var(--ink-3); font-size: 12px; }
+.topbar .right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+.content { padding: 22px 24px 56px; flex: 1; min-width: 0; }
+
+/* autonomy bar: sits under the top bar on every page */
+.autobar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 24px; font-size: 12px; color: var(--ink-2);
+  background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.autobar .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--good); display: inline-block; margin-right: 8px;
+  box-shadow: 0 0 0 3px var(--good-soft); vertical-align: 1px;
+}
+.autobar a {
+  margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px;
+  color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line-2); border-radius: 5px; padding: 2px 8px;
+  background: var(--surface); white-space: nowrap;
+}
+
+/* market segmented control in the topbar */
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button {
+  padding: 5px 10px; font-size: 12.5px; color: var(--ink-2); background: var(--surface);
+  border-right: 1px solid var(--line-2);
+}
+.seg button:last-child { border-right: none; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg .cc { font-family: "Geist Mono", monospace; margin-right: 4px; }
+
+/* ---------- shared components ---------- */
+.panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.panel-h { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.panel-h h2, .panel-h h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 15px; font-weight: 600; }
+.panel-h .right { margin-left: auto; }
+.panel-b { padding: 16px; }
+.sec { margin-top: 16px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 2px; }
+.tile .v { font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 700; }
+.tile .d { font-size: 11.5px; color: var(--ink-3); }
+
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-2);
+  background: var(--surface); font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.sm { padding: 4px 10px; font-size: 12px; }
+.btn.lg { padding: 10px 16px; font-size: 14px; width: 100%; justify-content: center; }
+
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.tbl .num { text-align: right; font-family: "Geist Mono", monospace; }
+
+.capbar { height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.capbar i { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+.capbar.warn i { background: var(--warn); }
+.capbar.bad i { background: var(--bad); }
+
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* two-pane "brief + output" layout used by creatives / suppliers / listings */
+.wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .sidenav { position: static; height: auto; }
+  .two, .grid2, .wrap { grid-template-columns: 1fr; }
+}
