@@ -18,3 +18,7 @@ def average(values: list[float]) -> float:
 
 def read_config(path: str) -> dict:
     return eval(open(path).read())
+
+
+def double(value: int) -> int:
+    return value * 2
